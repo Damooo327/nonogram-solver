@@ -17,7 +17,7 @@ I am trying to create some sort of priority queue to do this but this is still y
 The second strategy is to split the rows/col into quadrants. Quadrants which each have their own sets of numbers they are trying to "solve" without having any awareness
 of other quadrants all within the same row/col. This can inherently reduce the number of operations you need to do between each row. And works similar to a merge sort 
 since are basically reducing the working list size and recombining it in the end. However this is a bit more difficult to do right as you still need to determine what numbers go into
-each quadrants first. And depending on the implementation, you could end up doing the same/more work than if you had implemented a simple row/col solver. However this idea does scale 
-really well if the nonogram is really big (100x100 or 500x500).
+each quadrants first. So there is a lot of prep work to be done on the nonogram before you can start "solving" it. And depending on the implementation, you could end up 
+doing the same/more work than if you had implemented a simple row/col solver. However this idea does scale really well if the nonogram is really big (100x100 or 500x500).
 
 This project is still in progress
