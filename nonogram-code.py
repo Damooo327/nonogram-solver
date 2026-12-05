@@ -1104,3 +1104,6 @@ rows = [[3],
 
 exampleNonogram = nonogramEncoding((15,15), rows, cols)
 nono1 = nonogram_solver((15,15), rows, cols)
+
+
+# Currently working on enumerateNumbers and checkQuadrants functions
