@@ -38,13 +38,22 @@ There needs to be a function which checks if the some number is satisfied after 
 
 In the segmenting 2 spaces with Xs function. Check if some number can fit in some segment or not. IF NONE of the number groups can fit inside the segment, then close it via Xs
 
-There needs to be a common function to test which are the unreachable squares, and close them off with Xs
-
 There needs to be some function which works for single number rows/cols and connects them always.
 
 There needs to be a function, which looks at a row/col which could be segmented AND have it sorted by which rows/cols are the highest priority AND only have those be worked on. 
 
 There needs to be a function, which checks if there is a single 0 in the position it is supposed to be in (as in it fills a single pixel number), and sorrounds it by 1 X on both sides
+
+There needs to be a function, which checks if the number of unconnected filled cells >= the number of numbers. For example, i have one number [3], and 1 cell is already filled, then i can call a sideToSideFill function
+followed by a unreachableSpacesFunction on that. Or if i have [1,3], with 2 unconnected cells, i can do the same.. except in this case I first have to check if connecting them ruins the number as well. For example,
+if the distance between the 2 filled cells is 2, then connecting them will create a run of 1s of length 4, and 4 is not in numbers. Otherwise if the distance is 1, then that creates 3, which is possible,
+and so then check if the previous numbers COULD fit in the space leftover. But ultimately this is a harder case to solve.
+
+There needs to a function which can check in some way if the run of 1s in some row/col matches one of the numbers at some point. In this is true, i could potentially eliminate one of the numbers... hence "solve" that row/col
+a bit. Im not sure how to do this, since its annoying to check ALL the cols/rows all the time. Maybe this could be a check to perform IF any of the cells have atleast 1 filled cell, and is a check to perform which has the lowest
+priority. As in, do this if i cannot do anything else.
+
+Make a function strictly for corner rows/cols. It checks if a cell was filled in a corner row/col. Or that row/col+1. And if so, it gains priority as a lot of info can gained by solving it
 """
 import numpy as np
 from PIL import Image
@@ -128,7 +137,10 @@ cols2 = [[4,2],
 [3,2]]
 
 
-#hello = nonogramEncoding((15,15),rows1, cols2,)
-#hello.printGrid()
+"""
+To call this function do the following
+nono1 = nonogramEncoding((15,15),rows1, cols2)
+nono1.printGrid()
+However this only prints an empty grid
 
-#print("hello world")
+"""
