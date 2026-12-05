@@ -1,4 +1,4 @@
-**Nonogram Solver**
+## Nonogram Solver
 
 This a nonogram puzzle solver I am building.
 I was inspired to make this because i enjoy solving nonograms. But with that said, they are also a fairly repetitive puzzle as well.
